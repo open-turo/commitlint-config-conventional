@@ -10,7 +10,11 @@
     "node": ">= 20.0.0"
   },
   "scripts": {
-    "lint": "eslint .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "npm run lint:oxlint && npm run lint:format",
+    "lint:format": "npm run format:check",
+    "lint:oxlint": "oxlint",
     "test": "echo \"Skipped: no tests\" && exit 0"
   },
   "repository": {
@@ -30,8 +34,11 @@
     "@commitlint/config-conventional": "^21.0.2"
   },
   "devDependencies": {
-    "@open-turo/eslint-config-typescript": "24.1.0",
-    "eslint": "9.39.5",
-    "prettier": "3.9.10"
+    "eslint-plugin-n": "18.5.0",
+    "eslint-plugin-perfectionist": "5.13.0",
+    "eslint-plugin-unicorn": "56.0.1",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "oxlint-plugin-complexity": "4.2.1"
   }
 }
