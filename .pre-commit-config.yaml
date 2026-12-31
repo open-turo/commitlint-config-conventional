@@ -10,6 +10,11 @@ repos:
       - id: trailing-whitespace
   - repo: local
     hooks:
+      - id: oxlint
+        name: oxlint
+        entry: npx --no-install oxlint --fix --quiet --no-error-on-unmatched-pattern
+        language: system
+        files: \.[cm]?[jt]sx?$
       - id: oxfmt
         name: oxfmt
         entry: npx --no-install oxfmt --no-error-on-unmatched-pattern
@@ -27,17 +32,6 @@ repos:
           - html
           - graphql
           - toml
-  - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: v10.17.0
-    hooks:
-      - id: eslint
-        args: [--fix, --quiet]
-        files: \.(js|mjs|cjs|json)$
-        types: [file]
-        additional_dependencies:
-          - eslint@9.39.4
-          - "@open-turo/eslint-config-typescript@23.0.13"
-          - prettier@3.8.4
   - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
     rev: v9.27.0
     hooks:
