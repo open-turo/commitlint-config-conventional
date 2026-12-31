@@ -12,12 +12,12 @@ repos:
     hooks:
       - id: oxlint
         name: oxlint
-        entry: npx --no-install oxlint --quiet --no-error-on-unmatched-pattern
+        entry: npm exec -- oxlint --quiet --no-error-on-unmatched-pattern
         language: system
         files: \.[cm]?[jt]sx?$
       - id: oxfmt
         name: oxfmt
-        entry: npx --no-install oxfmt --no-error-on-unmatched-pattern
+        entry: npm exec -- oxfmt --no-error-on-unmatched-pattern
         language: system
         types_or:
           - javascript
