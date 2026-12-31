@@ -8,4 +8,6 @@ export default defineConfig([
     ignores: ["pack", "node_modules"],
     typescript: false,
   }),
+  // oxfmt formats now (`npm run format`)
+  { rules: { "prettier/prettier": "off" } },
 ]);
